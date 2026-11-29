@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+
+  --color-background: #0b1326;
+  --color-heading: #f1f5ff;
+  --color-text: #dae2fd;
+  --color-muted: #b9c8de;
+  --color-accent: #93b4ff;
+  --color-on-accent: #0b1326;
+  --color-chip: #222a3d;
+  --color-border: #64748b;
+}
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'Inter Variable', system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--color-heading);
+  }
+
+  a {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
