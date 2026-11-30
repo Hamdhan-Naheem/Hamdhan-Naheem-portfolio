@@ -1,3 +1,4 @@
+import { get } from '@vercel/blob';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
@@ -23,9 +24,24 @@ async function serveCv(request: Request, includeBody: boolean) {
   const assetPath = join(process.cwd(), 'assets', 'cv', source);
 
   try {
-    const pdf = await readFile(assetPath);
+    let body: BodyInit | null = null;
+    if (process.env.VERCEL === '1') {
+      const blob = await get(source, { access: 'private' });
+      if (blob?.statusCode !== 200 || !blob.stream) {
+        throw new Error('CV blob is unavailable');
+      }
 
-    return new Response(includeBody ? Uint8Array.from(pdf) : null, {
+      if (includeBody) {
+        body = blob.stream;
+      } else {
+        await blob.stream.cancel();
+      }
+    } else {
+      const pdf = await readFile(assetPath);
+      if (includeBody) body = Uint8Array.from(pdf);
+    }
+
+    return new Response(body, {
       headers: {
         ...downloadHeaders,
         'Content-Type': 'application/pdf',
