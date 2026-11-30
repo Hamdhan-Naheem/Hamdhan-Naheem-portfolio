@@ -1,0 +1,19 @@
+# Upload only the source and configuration needed for a CLI deployment.
+/*
+!/.vercelignore
+!/package.json
+!/package-lock.json
+!/next.config.ts
+!/postcss.config.mjs
+!/eslint.config.mjs
+!/tsconfig.json
+!/src/
+!/public/
+
+# Include the two approved server-side CVs without adding them to Git.
+!/assets/
+/assets/*
+!/assets/cv/
+/assets/cv/*
+!/assets/cv/HAMDHAN-NAHEEM.pdf
+!/assets/cv/HAMDHAN_NAHEEM-SE.pdf
