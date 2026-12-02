@@ -37,3 +37,19 @@
     outline-offset: 4px;
   }
 }
+
+span:has(> [data-project-lock]) {
+  display: contents;
+}
+
+:has(> span > svg[data-project-lock]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+  align-items: start;
+}
+
+svg[data-project-lock] {
+  margin-top: 0.25rem;
+}
+
