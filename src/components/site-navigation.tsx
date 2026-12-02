@@ -27,7 +27,9 @@ return (
       <header className="sticky top-0 z-10 border-b border-white/10 bg-(--color-background)/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-6 px-5 sm:px-8 md:h-20">
           <span className="text-lg font-semibold tracking-tight text-(--color-heading)">
-Hamdhan Naheem
+            <a href="#" aria-label="Hamdhan Naheem, back to top" className="text-white!">
+              Hamdhan Naheem
+            </a>
           </span>
           <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
             {navigationLinks.map(({ label, href }) => (
