@@ -1,13 +1,31 @@
 import { projects, type Project } from '../content/projects';
 
 function ProjectCard({ name, category, summary, technologies, links = [] }: Project) {
-  return (
+return (
     <li className="flex min-w-0 flex-col rounded-xl border border-white/10 bg-white/5 p-5 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <h3 className="text-xl font-semibold">{name}</h3>
         <span className="rounded-full border border-(--color-border)/30 bg-(--color-chip) px-3 py-1 text-xs font-medium text-(--color-muted)">
-          {category}
-        </span>
+                  {category.toLowerCase() === 'professional' ? (
+                    <svg
+                      data-project-lock
+                      role="img"
+                      aria-label="Professional project"
+                      className="size-4 shrink-0 text-(--color-muted)"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <rect x="5" y="11" width="14" height="10" rx="2" />
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                    </svg>
+                  ) : (
+                    <span data-project-lock hidden />
+                  )}
+</span>
       </div>
       <p className="mt-3 mb-5 text-sm text-(--color-muted) sm:text-base">{summary}</p>
       <ul role="list" className="mt-auto flex flex-wrap gap-2">
@@ -28,7 +46,7 @@ function ProjectCard({ name, category, summary, technologies, links = [] }: Proj
                 aria-label={`${label}: ${name} (opens in a new tab)`}
                 className="rounded-sm text-sm font-medium hover:underline"
               >
-                {label}
+{label}
               </a>
             </li>
           ))}
@@ -45,7 +63,7 @@ export function SelectedProjectsSection() {
         Selected Projects
       </h2>
       <ul role="list" className="mt-6 grid gap-4 md:grid-cols-2 md:gap-6">
-        {projects.map((project) => (
+{projects.map((project) => (
           <ProjectCard key={project.name} {...project} />
         ))}
       </ul>
