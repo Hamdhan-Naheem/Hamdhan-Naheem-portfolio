@@ -16,6 +16,8 @@ href: '#contact',
   },
 ];
 
+import { SmoothNavigation } from './smooth-navigation';
+
 const mobileIconPaths: Partial<Record<string, string>> = {
   '#projects':
     'M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.82l8.57 3.91a2 2 0 0 0 1.66 0l8.57-3.91a1 1 0 0 0 0-1.82z M2 12a1 1 0 0 0 .6.91l8.57 3.9a2 2 0 0 0 1.66 0l8.57-3.9A1 1 0 0 0 22 12 M2 17a1 1 0 0 0 .6.91l8.57 3.9a2 2 0 0 0 1.66 0l8.57-3.9A1 1 0 0 0 22 17',
@@ -23,7 +25,7 @@ const mobileIconPaths: Partial<Record<string, string>> = {
 
 export function SiteNavigation() {
 return (
-<>
+    <SmoothNavigation>
       <header className="sticky top-0 z-10 border-b border-white/10 bg-(--color-background)/95 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-6 px-5 sm:px-8 md:h-20">
           <span className="text-lg font-semibold tracking-tight text-(--color-heading)">
@@ -71,6 +73,6 @@ aria-label={label}
           </a>
         ))}
     </nav>
-</>
+    </SmoothNavigation>
   );
 }
