@@ -36,14 +36,14 @@ export function HeroSection() {
           <DownloadCvLink />
         </div>
       </div>
-      {/* <Image
+      <Image
         src={portrait}
         alt="Portrait of Hamdhan Naheem"
         width={240}
         height={240}
         loading="eager"
         className="hidden h-auto w-full max-w-[240px] justify-self-center rounded-2xl md:block"
-      /> */}
+      />
     </section>
   );
 }
